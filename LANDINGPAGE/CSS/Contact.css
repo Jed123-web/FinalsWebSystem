@@ -1,0 +1,8 @@
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+.cols2 h3{margin-bottom:10px}
+.list{margin-top:26px}
+.list li{border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list a{display:block;padding:14px 0;transition:.25s}
+.list a:hover{color:var(--gold);padding-left:8px}
+@media(max-width:900px){.cols2{grid-template-columns:1fr}}

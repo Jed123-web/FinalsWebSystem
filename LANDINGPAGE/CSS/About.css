@@ -1,0 +1,5 @@
+.pillar{border-top:1px solid var(--ink);padding-top:22px}
+.pillar p{margin-top:14px;color:var(--mute);font-size:1rem}
+.letter{max-width:820px;margin:110px auto 0;text-align:center}
+.letter>p:first-child{font:italic 1.65rem/1.55 var(--serif)}
+.sig{margin-top:30px;color:var(--mute)}.sig b{font-weight:500;color:var(--ink)}

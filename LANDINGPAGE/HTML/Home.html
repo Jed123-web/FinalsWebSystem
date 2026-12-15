@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage | Prestige Apparel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/Base.css">
+<link rel="stylesheet" href="../CSS/Home.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="Home.html" class="brand">Prestige Apparel</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+  <nav class="links" id="links">
+    <a class="active" href="Home.html">Homepage</a><a href="Product.html">Product</a><a href="Fabric.html">Fabric</a><a href="About.html">About Us</a><a href="Contact.html">Contact Us</a>
+    <a href="GetStarted.html" class="cta-sm">Get Started</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div class="reveal">
+    <p class="eyebrow">New Season 2026</p>
+    <h1>Where Style<br>Meets <span class="rot" id="rot"><span class="on">Excellence</span><span>Luxury</span><span>Comfort</span><span>Purpose</span></span></h1>
+    <p class="lead">Define your style with Prestige Apparel where every piece speaks power, confidence, and undeniable presence.</p>
+    <div class="actions"><a href="../../Pricing/HTML/Pricing.html" class="btn">Subscribe Now</a><a href="Product.html" class="link">Shop the collection</a></div>
+  </div>
+  <div class="reveal">
+    <div class="frame"><img src="../../Images/hero-model.png" alt="Prestige Apparel model" onerror="this.remove()"></div>
+    <p class="cap">Prestige in Every Thread.</p>
+  </div>
+</section>
+<div class="wrap"><nav class="explore" aria-label="Explore">
+  <a href="Product.html" class="ex reveal"><span class="n">01</span><h3>Collection</h3><p>Our newest hoodies and coats.</p></a>
+  <a href="Fabric.html" class="ex reveal"><span class="n">02</span><h3>Fabrics</h3><p>Cashmere, leather, wool and more.</p></a>
+  <a href="About.html" class="ex reveal"><span class="n">03</span><h3>About Us</h3><p>What makes Prestige different.</p></a>
+  <a href="Contact.html" class="ex reveal"><span class="n">04</span><h3>Contact Us</h3><p>Talk to sales or support.</p></a>
+</nav></div>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div><p class="f-brand">Prestige Apparel</p><p class="f-tag">Prestige Apparel Brings You <em>Boldness</em><br>Be One Of Us. Buy Yours Now.</p></div>
+      <form class="sub" id="sub" novalidate>
+        <label for="email">Get new drops and offers</label>
+        <div><input id="email" type="email" placeholder="Your email address" autocomplete="email" required><button class="btn" type="submit">Subscribe</button></div>
+        <small id="subMsg" role="status"></small>
+      </form>
+    </div>
+    <div class="f-cols">
+      <ul><li><h4>Customer Care</h4></li><li><a href="Contact.html">Contact Us</a></li><li><a href="#">FAQ's</a></li><li><a href="#">Track Your Order</a></li><li><a href="#">Book An Appointment</a></li></ul>
+      <ul><li><h4>Our Company</h4></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Advertising</a></li><li><a href="#">Inspiration</a></li></ul>
+      <ul><li><h4>Legal Area</h4></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Services</a></li><li><a href="#">Lawyer's Corners</a></li></ul>
+      <ul><li><h4>Follow Us</h4></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li><li><a href="#">Instagram</a></li><li><a href="#">X</a></li></ul>
+    </div>
+    <p class="copy">All Rights Reserved 2026 | Jed</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="../JavaScript/Main.js"></script>
+<script src="../JavaScript/Home.js"></script>
+</body>
+</html>

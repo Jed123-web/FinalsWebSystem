@@ -1,0 +1,6 @@
+.gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.gs>div{display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:22px}
+.gs .n{font:italic 1.2rem var(--serif);color:var(--gold)}
+.gs h3{margin:6px 0 10px}.gs p{color:var(--mute);flex:1;margin-bottom:28px}
+.gs .btn,.gs .link{align-self:flex-start}
+@media(max-width:900px){.gs{grid-template-columns:minmax(0,1fr)}}
