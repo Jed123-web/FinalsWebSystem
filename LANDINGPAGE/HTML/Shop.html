@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the Prestige Apparel collection of hoodies and outerwear.">
+<title>Shop the Collection | Prestige Apparel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../CSS/Base.css">
+<link rel="stylesheet" href="../CSS/Shop.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="Home.html" class="brand">Prestige Apparel</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+  <nav class="links" id="links">
+    <a href="Home.html">Homepage</a><a class="active" href="Shop.html">Shop</a><a href="Fabric.html">Fabric</a><a href="About.html">About Us</a><a href="Contact.html">Contact Us</a>
+    <a href="GetStarted.html" class="cta-sm">Get Started</a>
+  </nav>
+</header>
+
+<main>
+  <section class="shop-hero wrap">
+    <p class="eyebrow">The Prestige collection</p>
+    <h1>Considered pieces.<br><em>Made to be worn.</em></h1>
+    <p class="shop-intro">Explore elevated everyday essentials, from signature hoodies to timeless outerwear.</p>
+  </section>
+
+  <section class="wrap collection" aria-labelledby="collection-title">
+    <div class="collection-heading">
+      <div>
+        <p class="eyebrow">Find your next favorite</p>
+        <h2 id="collection-title">Shop all clothing</h2>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+
+    <div class="shop-controls">
+      <div class="category-filters" role="group" aria-label="Filter by category">
+        <button class="filter-chip active" type="button" data-category="all" aria-pressed="true">All pieces</button>
+        <button class="filter-chip" type="button" data-category="hoodies" aria-pressed="false">Hoodies</button>
+        <button class="filter-chip" type="button" data-category="outerwear" aria-pressed="false">Outerwear</button>
+      </div>
+      <div class="shop-tools">
+        <label class="search-wrap"><span class="sr-only">Search clothing</span>
+          <input id="productSearch" type="search" placeholder="Search pieces">
+        </label>
+        <label class="sort-wrap" for="sortProducts">Sort
+          <select id="sortProducts">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+        <div class="bag-count" aria-live="polite">Bag <span id="bagCount">0</span></div>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty-state" id="emptyState" hidden>No pieces match your search. Try another name or category.</p>
+  </section>
+
+  <section class="shop-note wrap">
+    <p class="eyebrow">Made for everyday confidence</p>
+    <h2>Prestige in every thread.</h2>
+    <a class="link" href="About.html">Our story</a>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div><p class="f-brand">Prestige Apparel</p><p class="f-tag">Prestige Apparel Brings You <em>Boldness</em><br>Be One Of Us. Buy Yours Now.</p></div>
+      <form class="sub" id="sub" novalidate>
+        <label for="email">Get new drops and offers</label>
+        <div><input id="email" type="email" placeholder="Your email address" autocomplete="email" required><button class="btn" type="submit">Subscribe</button></div>
+        <small id="subMsg" role="status"></small>
+      </form>
+    </div>
+    <div class="f-cols">
+      <ul><li><h4>Customer Care</h4></li><li><a href="Contact.html">Contact Us</a></li><li><a href="#">FAQ's</a></li><li><a href="#">Track Your Order</a></li><li><a href="#">Book An Appointment</a></li></ul>
+      <ul><li><h4>Our Company</h4></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Advertising</a></li><li><a href="#">Inspiration</a></li></ul>
+      <ul><li><h4>Legal Area</h4></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Services</a></li><li><a href="#">Lawyer's Corners</a></li></ul>
+      <ul><li><h4>Follow Us</h4></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li><li><a href="#">Instagram</a></li><li><a href="#">X</a></li></ul>
+    </div>
+    <p class="copy">All Rights Reserved 2026 | Jed</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="../JavaScript/Main.js"></script>
+<script src="../JavaScript/Shop.js"></script>
+</body>
+</html>
