@@ -1,0 +1,252 @@
+:root {
+    --cream: #f6f1e7;
+    --ink: #1d1a16;
+    --gold: #b8975a;
+    --gold-dark: #9a7d45;
+    --muted: #7a7266;
+    --line: #ddd3c2;
+    --danger: #b3382c;
+    --white: #fffdf9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+}
+
+.login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* Left panel */
+.login__panel {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 40px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.25em;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.login__quote h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.login__quote p {
+    margin-top: 16px;
+    color: #cfc6b5;
+}
+
+/* Form side */
+.login__form-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+}
+
+.login__form {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login__form h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+}
+
+.sub {
+    color: var(--muted);
+    margin: 6px 0 28px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="text"] {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--white);
+    font: inherit;
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 151, 90, 0.2);
+}
+
+.field input.invalid {
+    border-color: var(--danger);
+}
+
+.pw {
+    position: relative;
+}
+
+.pw input {
+    padding-right: 64px;
+}
+
+.pw__toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    color: var(--gold-dark);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.error {
+    display: block;
+    min-height: 1em;
+    margin-top: 4px;
+    color: var(--danger);
+    font-size: 0.78rem;
+}
+
+.alert {
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+    background: #f7e3df;
+    color: var(--danger);
+    border: 1px solid #e9c1ba;
+}
+
+.alert.success {
+    background: #e6efdf;
+    color: #3e6b2a;
+    border-color: #c5d9b8;
+}
+
+.row {
+    margin-bottom: 22px;
+    font-size: 0.88rem;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.check input {
+    accent-color: var(--gold-dark);
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--cream);
+    font: inherit;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    background: var(--gold-dark);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.switch a {
+    color: var(--gold-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+.demo {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .login {
+        grid-template-columns: 1fr;
+    }
+
+    .login__panel {
+        padding: 24px;
+        min-height: 0;
+        gap: 24px;
+    }
+
+    .login__quote h2 {
+        font-size: 1.8rem;
+    }
+
+    .login__quote p {
+        display: none;
+    }
+}
