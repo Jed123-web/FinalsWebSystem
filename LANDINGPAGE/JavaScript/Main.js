@@ -1,27 +1,42 @@
 // Shared by every Landing page
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800); }
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
 
 // Nav: hairline on scroll, mobile menu (closes on link, outside click, Escape)
 const nav = $('#nav'), links = $('#links'), burger = $('#burger');
-addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
 function setMenu(open) { links.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
 burger.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-// Fade-in on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-$$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+// Fade-in on scroll (shows everything right away if the browser can't observe)
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  $$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+} else {
+  $$('.reveal').forEach(el => el.classList.add('in'));
+}
 
 // Footer newsletter (front-end only: validates, does not send or store)
-const form = $('#sub'), email = $('#email'), msg = $('#subMsg');
-form.addEventListener('submit', e => {
+const form = $('#sub'), emailInput = $('#email'), subMsg = $('#subMsg');
+if (form) form.addEventListener('submit', e => {
   e.preventDefault();
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
-  msg.className = ok ? 'ok' : 'err';
-  msg.textContent = ok ? 'You are subscribed. Thank you!' : 'Please enter a valid email address.';
-  if (ok) { toast("Thanks! You're on the list."); form.reset(); } else email.focus();
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim());
+  subMsg.className = ok ? 'ok' : 'err';
+  subMsg.textContent = ok ? 'You are subscribed. Thank you!' : 'Please enter a valid email address.';
+  if (ok) { toast("Thanks! You're on the list."); form.reset(); } else emailInput.focus();
 });
-$$('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+// Pages that are not built yet (footer links): tell the visitor instead of doing nothing
+$$('a[href="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast('This page is coming soon.'); }));
