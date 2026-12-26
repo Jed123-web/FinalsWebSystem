@@ -40,3 +40,45 @@ if (form) form.addEventListener('submit', e => {
 
 // Pages that are not built yet (footer links): tell the visitor instead of doing nothing
 $$('a[href="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast('This page is coming soon.'); }));
+
+// ---------- Account: konektado ang store sa Log In / Sign Up / Admin ----------
+const LOGIN_URL = '../../LogIn/HTML/LogIn.html';
+const ADMIN_URL = '../../ADMIN/HTML/Dashboard.html';
+const SESSION_KEY = 'pa_session';
+function getSession() {
+  try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY)); }
+  catch (e) { return null; }
+}
+function logout() {
+  sessionStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(SESSION_KEY);
+}
+
+(function accountNav() {
+  const cta = $('.links .cta-sm');
+  const user = getSession();
+  if (!cta || !user) return;                      // ang bisita makita gihapon ang "Get Started"
+
+  const first = String(user.name || 'Account').trim().split(' ')[0];
+  if (user.role === 'admin') {
+    cta.textContent = 'Admin panel';
+    cta.href = ADMIN_URL;
+  } else {
+    cta.textContent = 'Hi, ' + first;
+    cta.href = 'Home.html';
+    cta.title = user.email;
+  }
+
+  const out = document.createElement('a');
+  out.href = LOGIN_URL;
+  out.className = 'logout-link';
+  out.textContent = 'Log out';
+  out.addEventListener('click', logout);
+  cta.after(out);
+
+  // Get Started page: dili na kinahanglan ang Sign Up / Log In
+  $$('.gs a[href*="SignUp"], .gs a[href*="LogIn"]').forEach(a => {
+    a.textContent = "You're logged in";
+    a.href = 'Product.html';
+  });
+})();

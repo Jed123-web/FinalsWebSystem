@@ -1,14 +1,21 @@
 /* Prestige Apparel – Sign Up (vanilla JS, LocalStorage)
-   Uses the same keys and hashing as Login:
-   - pa_users : array of { id, name, email, passwordHash, role }
+   Parehas nga keys ug hashing sa Login:
+   - pa_users : array of { id, name, email, passwordHash, role, joined, status }
 */
 
-// ---- Redirect after successful sign up (edit to match your filename) ----
-const REDIRECT_LOGIN = "../../Login/HTML/login.html";
+const REDIRECT_LOGIN = "../../LogIn/HTML/LogIn.html";
+const SESSION_KEY = "pa_session";
+
+// Naka-login na? Dili na kinahanglan mo-sign up.
+(function () {
+    try {
+        const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY));
+        if (s) window.location.replace(s.role === "admin" ? "../../ADMIN/HTML/Dashboard.html" : "../../LANDINGPAGE/HTML/Home.html");
+    } catch (e) { }
+})();
 
 const USERS_KEY = "pa_users";
 
-// ---- Helpers (identical to login.js) ----
 async function hashPassword(text) {
     const data = new TextEncoder().encode(text);
     const buf = await crypto.subtle.digest("SHA-256", data);
@@ -20,7 +27,6 @@ function getUsers() {
     catch { return []; }
 }
 
-// ---- DOM ----
 const form = document.getElementById("signupForm");
 const nameEl = document.getElementById("name");
 const emailEl = document.getElementById("email");
@@ -57,7 +63,6 @@ function showAlert(msg, type = "error") {
     alertBox.hidden = false;
 }
 
-// Password strength meter
 function scorePassword(pw) {
     let score = 0;
     if (pw.length >= 8) score++;
@@ -82,7 +87,6 @@ passEl.addEventListener("input", () => {
     strengthText.textContent = lvl.t;
 });
 
-// Show / hide password buttons
 document.querySelectorAll(".pw__toggle").forEach(btn => {
     btn.addEventListener("click", () => {
         const input = document.getElementById(btn.dataset.target);
@@ -136,7 +140,9 @@ form.addEventListener("submit", async (e) => {
         name: nameEl.value.trim(),
         email,
         passwordHash: await hashPassword(passEl.value),
-        role: "customer" // sign-up can only create customers; admins are added manually
+        role: "customer", // sign-up customer ra ang ma-create; ang admin manual ra
+        joined: new Date().toISOString().slice(0, 10), // gigamit sa admin Customers page
+        status: "Active"
     };
 
     users.push(newUser);
